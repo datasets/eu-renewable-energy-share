@@ -132,7 +132,8 @@
             "field": "yr",
             "type": "quantitative",
             "scale": {
-              "domainMin": 2004
+              "domainMin": 2004,
+              "nice": false
             },
             "axis": {
               "title": null,
