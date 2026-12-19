@@ -1,0 +1,199 @@
+{
+  "name": "eu-renewable-energy-share",
+  "title": "Renewable Energy Share by European Country since 2004",
+  "description": "Renewables supplied 26.6% of the energy the EU used in 2025, up from 9.6% in 2004, and half of its electricity, but only a tenth of the energy used in transport. The share of energy from renewable sources, overall and in electricity, heating and cooling, and transport, for the EU and 37 European countries each year since 2004, from Eurostat. Updated as Eurostat revises it.",
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "path": "https://creativecommons.org/licenses/by/4.0/",
+      "title": "Creative Commons Attribution 4.0 (Eurostat reuse policy, Commission Decision 2011/833/EU); credit Eurostat"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Eurostat, Share of energy from renewable sources (nrg_ind_ren)",
+      "path": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/nrg_ind_ren?format=SDMX-CSV"
+    },
+    {
+      "title": "Eurostat dataset page",
+      "path": "https://ec.europa.eu/eurostat/databrowser/view/nrg_ind_ren/default/table"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "annual",
+    "workflow": ".github/workflows/update.yml"
+  },
+  "status": "monitored",
+  "resources": [
+    {
+      "name": "renewable-share",
+      "path": "data/renewable-share.csv",
+      "title": "Share of energy from renewable sources by country and year, 2004-2025",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "code",
+          "year"
+        ],
+        "fields": [
+          {
+            "name": "country",
+            "type": "string",
+            "description": "Country, or European Union (27)."
+          },
+          {
+            "name": "code",
+            "type": "string",
+            "description": "Eurostat country code (EL is Greece; EU27_2020 the EU of 27)."
+          },
+          {
+            "name": "eu_member",
+            "type": "string",
+            "description": "yes for EU member states, no for others, aggregate for the EU total."
+          },
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Year."
+          },
+          {
+            "name": "renewable_share_pct",
+            "type": "number",
+            "description": "Share of energy from renewable sources in gross final energy consumption, per cent (the measure used for EU targets)."
+          },
+          {
+            "name": "electricity_pct",
+            "type": "number",
+            "description": "Share of renewables in gross electricity consumption, per cent."
+          },
+          {
+            "name": "heating_cooling_pct",
+            "type": "number",
+            "description": "Share of renewables in heating and cooling, per cent."
+          },
+          {
+            "name": "transport_pct",
+            "type": "number",
+            "description": "Share of renewables in transport energy, per cent, as calculated under the Renewable Energy Directive (some fuels count more than once)."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "eu-sectors",
+      "title": "Half of the EU's electricity is now renewable, but only a tenth of its transport energy",
+      "description": "European Union (27), share of energy from renewable sources, overall and by use, per cent, 2004-2025 (Eurostat).",
+      "resources": [
+        "renewable-share"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 320,
+        "transform": [
+          {
+            "filter": "datum.code == 'EU27_2020'"
+          },
+          {
+            "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+            "as": "yr"
+          },
+          {
+            "fold": [
+              "electricity_pct",
+              "heating_cooling_pct",
+              "renewable_share_pct",
+              "transport_pct"
+            ],
+            "as": [
+              "k",
+              "v"
+            ]
+          },
+          {
+            "calculate": "toNumber(datum.v)",
+            "as": "pct"
+          },
+          {
+            "calculate": "{'electricity_pct':'Electricity','heating_cooling_pct':'Heating and cooling','renewable_share_pct':'All energy','transport_pct':'Transport'}[datum.k]",
+            "as": "Use"
+          }
+        ],
+        "mark": {
+          "type": "line",
+          "strokeWidth": 2.5
+        },
+        "encoding": {
+          "x": {
+            "field": "yr",
+            "type": "quantitative",
+            "scale": {
+              "domain": [
+                2004,
+                2025
+              ]
+            },
+            "axis": {
+              "title": null,
+              "format": "d",
+              "tickCount": 11
+            }
+          },
+          "y": {
+            "field": "pct",
+            "type": "quantitative",
+            "axis": {
+              "title": "Share from renewable sources (%)"
+            }
+          },
+          "color": {
+            "field": "Use",
+            "type": "nominal",
+            "title": null,
+            "sort": [
+              "Electricity",
+              "Heating and cooling",
+              "All energy",
+              "Transport"
+            ],
+            "scale": {
+              "domain": [
+                "Electricity",
+                "Heating and cooling",
+                "All energy",
+                "Transport"
+              ],
+              "range": [
+                "#16a34a",
+                "#c2410c",
+                "#111827",
+                "#8b929d"
+              ]
+            }
+          },
+          "tooltip": [
+            {
+              "field": "Use"
+            },
+            {
+              "field": "yr",
+              "type": "quantitative",
+              "format": "d",
+              "title": "Year"
+            },
+            {
+              "field": "pct",
+              "type": "quantitative",
+              "format": ".1f",
+              "title": "%"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
