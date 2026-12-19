@@ -3,7 +3,7 @@ Renewables supplied 26.6% of the energy the European Union used in 2025, up from
 ## What stands out
 
 - **Sweden gets two-thirds of its energy from renewables** (67% in 2025), the most in the EU, followed by Finland (54%), Latvia (48%) and Denmark (47%); outside the EU, Norway reaches 80%.
-- **Belgium is lowest in the EU at 15%**, followed by Slovakia, Ireland, Poland and Czechia, all under 19%.
+- **Belgium is lowest in the EU at 15%**, followed by Slovakia, Ireland, Poland, Czechia and Malta, all under 19%.
 - **Heating and cooling has moved slowly**: 28% renewable in 2025, against 12% in 2004.
 
 ## Data
